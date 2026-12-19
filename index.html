@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kopi Pojokan – Pesan Menu</title>
+<meta name="claude:search" content="Aplikasi pesan menu untuk kedai kopi. Pelanggan memilih kopi, minuman non-kopi, dan makanan, mengatur jumlah, lalu mengirim pesanan ke WhatsApp kedai. Tampilan cokelat espresso dengan aksen oranye, nyaman di HP. Mirip menu digital atau QR order kafe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ecefe8; --surface:#fbfcf9; --ink:#2b1a12; --muted:#6f6259; --line:#d6dbd0;
+  --brand:#3b2417; --brand-ink:#fff6ea; --amber:#e48a1f; --amber-ink:#2b1500;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17110d; --surface:#231a14; --ink:#f4e9df; --muted:#b3a295; --line:#3a2d24;
+    --brand:#f0c48a; --brand-ink:#2b1500; --amber:#f0a040; --amber-ink:#2b1500;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17110d; --surface:#231a14; --ink:#f4e9df; --muted:#b3a295; --line:#3a2d24;
+  --brand:#f0c48a; --brand-ink:#2b1500; --amber:#f0a040; --amber-ink:#2b1500;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px 130px}
+h1,h2,.p{font-family:Fraunces,Georgia,"Times New Roman",serif}
+header{padding:30px 0 14px}
+h1{font-size:clamp(36px,11vw,52px);line-height:1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0}
+.open{display:inline-block;margin-top:12px;background:var(--amber);color:var(--amber-ink);font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;gap:8px;padding:10px 0;z-index:5;overflow-x:auto}
+nav button{flex:none;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px Figtree,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer}
+nav button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+nav button:focus-visible,.q button:focus-visible,.go:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.item{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.em{font-size:32px;width:56px;height:56px;border-radius:14px;background:var(--bg);display:grid;place-items:center;flex:none}
+.info{flex:1;min-width:0}
+.info b{display:block;font-weight:600}
+.info small{color:var(--muted);display:block;line-height:1.3}
+.p{font-weight:600;margin-top:4px}
+.q{display:flex;align-items:center;gap:8px;flex:none}
+.q button{width:34px;height:34px;border-radius:50%;border:2px solid var(--brand);background:transparent;color:var(--brand);font:700 18px Figtree,sans-serif;cursor:pointer;line-height:1}
+.q button.plus{background:var(--brand);color:var(--brand-ink)}
+.q span{min-width:18px;text-align:center;font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));z-index:10}
+.bar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.tot small{display:block;color:var(--muted);font-size:12px;line-height:1.2}
+.tot b{font-family:Fraunces,Georgia,serif;font-size:22px}
+.go{flex:1;border:0;border-radius:14px;background:var(--amber);color:var(--amber-ink);font:700 16px Figtree,sans-serif;padding:15px;cursor:pointer}
+.go[disabled]{opacity:.45;cursor:not-allowed}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:20}
+.sheet.on{display:flex}
+.box{background:var(--surface);width:100%;max-width:560px;margin:0 auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
+.box h2{margin:0 0 4px;font-size:24px}
+.sum{color:var(--muted);font-size:14px;margin:0 0 6px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+.f{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.f:focus{outline:none;border-color:var(--amber)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{margin:0;border:2px solid var(--line);border-radius:12px;padding:11px;text-align:center;cursor:pointer;font-weight:600}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){border-color:var(--amber);background:var(--bg)}
+.seg label:has(input:focus-visible){outline:3px solid var(--amber)}
+.err{color:#c2352b;font-size:14px;min-height:20px;margin:8px 0 0}
+.row{display:flex;gap:10px;margin-top:6px}
+.row .go{flex:2}
+.row .back{flex:1;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;font:600 16px Figtree,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Kopi Pojokan</h1>
+    <p class="sub">Pesan dari meja atau dari rumah, kami siapkan.</p>
+    <span class="open">Buka setiap hari 08.00 sampai 22.00</span>
+  </header>
+  <nav id="tabs" aria-label="Kategori menu"></nav>
+  <div id="list"></div>
+</main>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="tot"><small id="cnt">Belum ada pesanan</small><b id="tot">Rp0</b></div>
+    <button class="go" id="next" disabled>Lihat pesanan</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="ttl">
+    <h2 id="ttl">Pesananmu</h2>
+    <p class="sum" id="sum"></p>
+    <label for="nama">Nama</label>
+    <input class="f" id="nama" autocomplete="name" placeholder="Nama kamu">
+    <label>Pesan untuk</label>
+    <div class="seg">
+      <label><input type="radio" name="tipe" value="Makan di tempat" checked>Makan di tempat</label>
+      <label><input type="radio" name="tipe" value="Ambil sendiri">Ambil sendiri</label>
+    </div>
+    <label for="meja">Nomor meja atau jam ambil</label>
+    <input class="f" id="meja" placeholder="Contoh: meja 4 atau 15.30">
+    <label for="cat">Catatan</label>
+    <input class="f" id="cat" placeholder="Kurang manis, es dipisah, dll">
+    <p class="err" id="err" role="alert"></p>
+    <div class="row">
+      <button class="back" id="back" type="button">Kembali</button>
+      <button class="go" id="send" type="button">Kirim ke WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== Ubah bagian ini sesuai kedaimu =====
+var CONFIG = {
+  wa: "6281234567890", // nomor WhatsApp kedai, format 62 tanpa 0 di depan
+  menu: {
+    "Kopi": [
+      {id:"k1", e:"☕", n:"Kopi susu pojokan", d:"Espresso, susu, gula aren", p:18000},
+      {id:"k2", e:"🥃", n:"Americano", d:"Espresso dan air, panas atau es", p:15000},
+      {id:"k3", e:"🧊", n:"Es kopi hitam", d:"Seduh dingin, 12 jam", p:17000},
+      {id:"k4", e:"🥛", n:"Latte", d:"Susu halus, rasa lembut", p:22000}
+    ],
+    "Non-kopi": [
+      {id:"n1", e:"🍵", n:"Matcha latte", d:"Matcha, susu, es batu", p:24000},
+      {id:"n2", e:"🍫", n:"Cokelat panas", d:"Cokelat pekat, krim tipis", p:20000},
+      {id:"n3", e:"🍋", n:"Teh lemon", d:"Teh hitam, lemon segar", p:14000}
+    ],
+    "Makanan": [
+      {id:"m1", e:"🍞", n:"Roti bakar cokelat keju", d:"Dua potong, hangat", p:16000},
+      {id:"m2", e:"🍟", n:"Kentang goreng", d:"Bumbu asin gurih", p:15000},
+      {id:"m3", e:"🍜", n:"Mie goreng spesial", d:"Telur, sayur, pedas sedang", p:20000}
+    ]
+  }
+};
+// ==========================================
+var $ = function(id){ return document.getElementById(id); };
+var rp = function(n){ return "Rp" + n.toLocaleString("id-ID"); };
+var cats = Object.keys(CONFIG.menu), cur = cats[0], qty = {}, all = {};
+cats.forEach(function(c){ CONFIG.menu[c].forEach(function(i){ all[i.id] = i; }); });
+
+function drawTabs(){
+  $("tabs").innerHTML = "";
+  cats.forEach(function(c){
+    var b = document.createElement("button");
+    b.textContent = c; b.setAttribute("aria-pressed", c === cur);
+    b.onclick = function(){ cur = c; drawTabs(); drawList(); };
+    $("tabs").appendChild(b);
+  });
+}
+function drawList(){
+  $("list").innerHTML = CONFIG.menu[cur].map(function(i){
+    return '<div class="item"><div class="em">'+i.e+'</div><div class="info"><b>'+i.n+'</b><small>'+i.d+'</small><div class="p">'+rp(i.p)+'</div></div>' +
+      '<div class="q"><button data-id="'+i.id+'" data-d="-1" aria-label="Kurangi '+i.n+'">−</button><span>'+(qty[i.id]||0)+'</span>' +
+      '<button class="plus" data-id="'+i.id+'" data-d="1" aria-label="Tambah '+i.n+'">+</button></div></div>';
+  }).join("");
+}
+function totals(){
+  var n = 0, t = 0;
+  Object.keys(qty).forEach(function(id){ n += qty[id]; t += qty[id] * all[id].p; });
+  return {n:n, t:t};
+}
+function bar(){
+  var s = totals();
+  $("tot").textContent = rp(s.t);
+  $("cnt").textContent = s.n ? s.n + " item dipilih" : "Belum ada pesanan";
+  $("next").disabled = !s.n;
+}
+$("list").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-id]"); if(!b) return;
+  var id = b.dataset.id, v = (qty[id]||0) + parseInt(b.dataset.d, 10);
+  if(v <= 0) delete qty[id]; else qty[id] = v;
+  drawList(); bar();
+});
+function lines(){
+  return Object.keys(qty).map(function(id){ return qty[id] + "x " + all[id].n + " (" + rp(qty[id]*all[id].p) + ")"; });
+}
+$("next").onclick = function(){
+  $("sum").textContent = lines().join(", ") + ". Total " + rp(totals().t) + ".";
+  $("err").textContent = ""; $("sheet").classList.add("on"); $("nama").focus();
+};
+$("back").onclick = function(){ $("sheet").classList.remove("on"); };
+$("sheet").addEventListener("click", function(e){ if(e.target === $("sheet")) $("sheet").classList.remove("on"); });
+$("send").onclick = function(){
+  var nama = $("nama").value.trim(), meja = $("meja").value.trim();
+  if(!nama){ $("err").textContent = "Isi nama dulu ya."; return; }
+  if(!meja){ $("err").textContent = "Isi nomor meja atau jam ambil."; return; }
+  var tipe = document.querySelector("input[name=tipe]:checked").value, cat = $("cat").value.trim();
+  var msg = "Halo Kopi Pojokan, saya mau pesan:\n" + lines().map(function(l){ return "- " + l; }).join("\n") +
+    "\n\nTotal: " + rp(totals().t) + "\nAtas nama: " + nama + "\n" + tipe + ": " + meja + (cat ? "\nCatatan: " + cat : "");
+  window.open("https://wa.me/" + CONFIG.wa + "?text=" + encodeURIComponent(msg), "_blank");
+};
+drawTabs(); drawList(); bar();
+</script>
+</body>
+</html>
